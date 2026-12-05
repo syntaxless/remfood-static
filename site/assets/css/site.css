@@ -203,8 +203,8 @@ figure { margin: 0; }
 .jump { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .jump a { display: block; text-decoration: none; border: 1px solid var(--rule); padding: 9px 16px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .jump a:hover { border-color: var(--bronze); }
-.print-btn, .tl-toggle { background: none; border: 0; border-bottom: 1px solid var(--bronze); padding: 0 0 4px; cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--charcoal); }
-.print-btn { margin-top: 28px; }
+.resume-link, .tl-toggle { background: none; border: 0; border-bottom: 1px solid var(--bronze); padding: 0 0 4px; cursor: pointer; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--charcoal); }
+.resume-link { display: inline-block; margin-top: 28px; text-decoration: none; }
 .era { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(28px, 5vw, 72px); padding: 56px 0; scroll-margin-top: 80px; }
 .era + .era { border-top: 1px solid var(--rule); }
 .era-head { position: sticky; top: 118px; align-self: start; }
@@ -296,7 +296,7 @@ p, li, dd { text-wrap: pretty; }
 @media print {
   @page { margin: 16mm; }
   body { background: #fff; font-size: 11pt; line-height: 1.5; }
-  .site-header, .site-footer, .jump, .print-btn, .tl-toggle, .skip-link, .section.dark { display: none !important; }
+  .site-header, .site-footer, .jump, .resume-link, .tl-toggle, .skip-link, .section.dark { display: none !important; }
   .reveal { opacity: 1; transform: none; }
   .section, .section.tight, .section.alt, .page-intro { padding: 12px 0; background: none; }
   .wrap { padding: 0; }

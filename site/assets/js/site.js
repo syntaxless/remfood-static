@@ -75,13 +75,6 @@
     });
   }
 
-  // Print the career as a resume
-  var print = $('.print-btn');
-  if (print) {
-    print.hidden = false;
-    print.addEventListener('click', function () { window.print(); });
-  }
-
   var y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
 })();

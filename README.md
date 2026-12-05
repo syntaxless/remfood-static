@@ -22,3 +22,7 @@ Files in `site/assets/img/photos/` are resized copies with camera metadata remov
 (`name-<width>.jpg`). `kitchen-*` and `dining-*` are used as atmosphere only, with no
 captions about who or where. `rosa-*` are Rosa Ristorante menu photos. Originals are
 not kept in this repository.
+
+## Résumé
+
+The Career page links to `site/assets/docs/Chef-Robert-Moore-Resume.pdf`. To update it, replace that file with a new PDF of the same name.

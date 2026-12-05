@@ -15,7 +15,7 @@
 
   // Scroll reveals
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = $$('main .section h2, .statement .columns > *, .stats li, .roster li, .pull figure, .tl-item, .mentors li, .skills li, .expertise article, .press-item');
+    var targets = $$('main .section h2, .statement .columns > *, .roster li, .pull figure, .tl-item, .mentors li, .skills li, .expertise article, .press-item');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;

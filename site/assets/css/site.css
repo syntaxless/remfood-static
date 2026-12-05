@@ -231,7 +231,8 @@ figure { margin: 0; }
   .era { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
   .era-head { position: static; }
 }
-.mentors { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.mentors { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+@media (max-width: 1100px) { .mentors { grid-template-columns: 1fr; } }
 .mentors li { border-top: 1px solid var(--rule); padding: 28px 0; }
 .mentors p { margin: 0; }
 .skills { list-style: none; margin: 40px 0 0; padding: 0; columns: 2; column-gap: 56px; }

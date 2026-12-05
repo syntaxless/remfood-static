@@ -362,3 +362,5 @@ p, li, dd { text-wrap: pretty; }
 @media print {
   .band, .mosaic, .thumbs, .menu, .has-bg > .bg { display: none !important; }
 }
+
+.contact-block .btn { padding-left: 84px; padding-right: 84px; }

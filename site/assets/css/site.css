@@ -345,6 +345,7 @@ p, li, dd { text-wrap: pretty; }
 .mosaic img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (max-width: 760px) { .mosaic { grid-template-columns: 1fr 1fr; } .mosaic img { aspect-ratio: 1; } }
 .band.low img { object-position: 50% 68%; }
+.band.top img { object-position: 50% 15%; }
 @media (max-width: 360px) { .section.closing .narrow h2 { font-size: 27px; } }
 @media print {
   .band, .mosaic, .thumbs, .menu, .has-bg > .bg { display: none !important; }

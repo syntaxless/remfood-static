@@ -190,6 +190,7 @@ figure { margin: 0; }
 .press-strip { text-align: center; }
 .press-strip ul { list-style: none; margin: 8px 0 32px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 56px; }
 .press-strip ul a { font-family: var(--serif); font-size: clamp(30px, 4vw, 48px); text-decoration: none; }
+@media (max-width: 600px) { .press-strip ul { flex-direction: column; align-items: center; gap: 14px; } }
 
 /* ---------- About ---------- */
 .split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 6vw, 88px); align-items: start; }

@@ -13,6 +13,8 @@ ErrorDocument 404 /404.html
   # (matches the original browser request only, so DirectoryIndex serving index.html internally never loops)
   RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L,NE]
+  # The photo portfolio page was folded into the career page
+  RewriteRule ^portfolio(/.*)?$ /career/ [L,R=301]
   # Old WordPress addresses go to the home page
   RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|sample-page|feed)(/.*)?$ / [L,R=301]
 </IfModule>

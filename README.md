@@ -1,18 +1,24 @@
-# REMfood.com: static rebuild (December 2026)
+# REMfood.com: Chef Robert Moore
 
-- `site/`: the website, plain HTML/CSS/JS with no forms or server code. Pushes to `main` deploy it to dev.remfood.com (see `DEPLOY.md`).
-- `original-wordpress-archive/`: the old one-page WordPress site and its media, kept locally only (not in the repo).
-- `PLACEHOLDER-PHOTOS.md`: the photos still needed and how to swap each one in.
+A static, type-led résumé site (plain HTML/CSS/JS, no forms or server code). Pushes to `main` deploy it to dev.remfood.com (see `DEPLOY.md`).
 
 ## Pages
-Home `/` · About `/about/` · Career `/career/` · Portfolio `/portfolio/` · Press `/press/` · Consulting `/consulting/` · plus `404.html`.
+Home `/` · About `/about/` · Career `/career/` · Press `/press/` · Consulting `/consulting/` · plus `404.html`.
+
+The earlier layout built from the redevelopment plan (with photo placeholders and a portfolio gallery) is kept at tag `v1-plan-layout` and branch `snapshot/plan-layout`.
 
 ## Before launch
-1. **Contact email:** none supplied yet. Add it as a mailto button in `site/consulting/index.html` (see the comment above "Contact email to follow").
-2. **Social links:** the footer Instagram and LinkedIn links are `#` in every page; search for `TODO: replace #`.
-3. **HTTPS:** turn on the free Let's Encrypt certificate for remfood.com in the Dreamhost panel; `.htaccess` redirects all traffic to https.
-4. **Plan's "before publishing" checks:** verify job titles, chronology and biographical claims (the copy follows the plan and omits dates on purpose), confirm links and mobile layouts.
-5. Replace placeholders (see `PLACEHOLDER-PHOTOS.md`).
+1. **Verify the facts:** dates, job titles and chronology come from the previous remfood.com biography. Check them with Chef Moore.
+2. **Contact email:** add it as a mailto button in `site/consulting/index.html` (see the comment above "Contact email to follow").
+3. **Social links:** the footer Instagram and LinkedIn links are `#` on every page; search for `TODO: replace #`.
+4. **HTTPS:** turn on the free certificate for remfood.com in the Dreamhost panel.
 
 ## Previewing locally
-From the `site` folder run `python3 -m http.server` and open http://localhost:8000 (double-clicking the HTML files won't follow the clean folder links).
+From the `site` folder run `python3 -m http.server` and open http://localhost:8000.
+
+## Photography
+
+Files in `site/assets/img/photos/` are resized copies with camera metadata removed
+(`name-<width>.jpg`). `kitchen-*` and `dining-*` are used as atmosphere only, with no
+captions about who or where. `rosa-*` are Rosa Ristorante menu photos. Originals are
+not kept in this repository.

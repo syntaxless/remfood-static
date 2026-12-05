@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/site.css?v=4">
+  <link rel="stylesheet" href="../assets/css/site.css?v=7">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -31,12 +31,11 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-        <li><a href="../">Home</a></li>
-        <li><a href="../about/">About</a></li>
-        <li><a href="../career/" aria-current="page">Career</a></li>
-        <li><a href="../portfolio/">Portfolio</a></li>
-        <li><a href="../press/">Press</a></li>
-        <li><a href="../consulting/">Consulting</a></li>
+          <li><a href="../">Home</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../career/" aria-current="page">Career</a></li>
+          <li><a href="../press/">Press</a></li>
+          <li><a href="../consulting/">Consulting</a></li>
         </ul>
       </nav>
     </div>
@@ -44,106 +43,167 @@
 
   <main id="main">
     <section class="page-intro">
-      <div class="wrap narrow">
+      <div class="wrap">
         <p class="eyebrow">Career</p>
         <h1>The Culinary&nbsp;Journey</h1>
         <p class="lede">Every kitchen leaves an impression. Every experience shapes the&nbsp;chef.</p>
+        <ul class="jump" aria-label="Jump to a chapter">
+          <li><a href="#new-jersey">New Jersey</a></li>
+          <li><a href="#new-york">New York</a></li>
+          <li><a href="#las-vegas">Las Vegas</a></li>
+          <li><a href="#own">On His Own</a></li>
+          <li><a href="#today">Today</a></li>
+        </ul>
+        <button type="button" class="print-btn" hidden>Print or save as PDF</button>
       </div>
     </section>
+    <figure class="band "><img src="../assets/img/photos/kitchen-pans-1920.jpg" srcset="../assets/img/photos/kitchen-pans-960.jpg 960w, ../assets/img/photos/kitchen-pans-1920.jpg 1920w" sizes="(max-width: 760px) 160vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Sauté pans and a tall stock pot on a commercial range"></figure>
 
-    <section class="section tight" style="padding-top:0">
+    <section class="section tight resume">
       <div class="wrap">
-        <div class="timeline">
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-early-years.svg" data-placeholder="career-early-years" width="1200" height="800" alt="The Early Years, New Jersey" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">01</span>
-            <h2>The Early&nbsp;Years</h2>
-            <p class="tl-place">New Jersey</p>
-            <div class="tl-more" id="stop-early-years"><div><p>The beginning of a lifelong culinary journey. Early restaurant experiences established the importance of hard work, humility, discipline, and respect for the&nbsp;profession.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-early-years">Read the chapter<span class="sr-only">: The Early Years</span></button>
+        <div class="era" id="new-jersey">
+          <header class="era-head">
+            <h2>New Jersey</h2>
+            <p>From 1989</p>
+          </header>
+          <div class="timeline">
+            <article class="tl-item">
+              <p class="tl-role">Dishwasher <span>Bay Head, New&nbsp;Jersey</span></p>
+              <h3>The Grenville Hotel and&nbsp;Restaurant</h3>
+              <p>The beginning of a lifelong culinary journey. Early restaurant experiences established the importance of hard work, humility, discipline, and respect for the&nbsp;profession.</p>
+              <div class="tl-more" id="stop-1"><div><p>A seventh-grade home economics class, taken by accident instead of metal shop, introduced him to cooking. His professional career began as a dishwasher at what was then a high-end restaurant on the Jersey&nbsp;Shore.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-1">More<span class="sr-only"> about The Grenville Hotel and Restaurant</span></button>
+            </article>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-lespinasse.svg" data-placeholder="career-lespinasse" width="1200" height="800" alt="Lespinasse, The St. Regis New York" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">02</span>
-            <h2>Lespinasse</h2>
-            <p class="tl-place">The St. Regis New&nbsp;York</p>
-            <div class="tl-more" id="stop-lespinasse"><div><p>An introduction to the extraordinary standards of world-class fine dining, classical technique, precision, and refined culinary&nbsp;expression.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-lespinasse">Read the chapter<span class="sr-only">: Lespinasse</span></button>
+        </div>
+        <div class="era" id="new-york">
+          <header class="era-head">
+            <h2>New York</h2>
+            <p>Manhattan &amp;&nbsp;Brooklyn</p>
+          </header>
+          <div class="timeline">
+            <article class="tl-item">
+              <p class="tl-role">The St. Regis Hotel&nbsp;<span>Manhattan</span></p>
+              <h3>Lespinasse</h3>
+              <p>An introduction to the extraordinary standards of world-class fine dining, classical technique, precision, and refined culinary&nbsp;expression.</p>
+              <div class="tl-more" id="stop-2"><div><p>The renowned restaurant led by Chef Gray Kunz. Moore credits it with teaching him time management, organization, efficiency, and how to let the ingredients shine in every&nbsp;dish.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-2">More<span class="sr-only"> about Lespinasse</span></button>
+            </article>
+            <article class="tl-item">
+              <p class="tl-role">Building the craft&nbsp;<span>Manhattan</span></p>
+              <h3>The New York Palace, First &amp; DeMarco&rsquo;s&nbsp;Room</h3>
+              <p>Putting classical technique and principles to work across hotel dining and downtown&nbsp;kitchens.</p>
+              <div class="tl-more" id="stop-3"><div><p>He took what he had honed at Lespinasse to The New York Palace Hotel, then to Sam DeMarco&rsquo;s First in lower Manhattan and DeMarco&rsquo;s&nbsp;Room.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-3">More<span class="sr-only"> about The New York Palace, First &amp; DeMarco&rsquo;s Room</span></button>
+            </article>
+            <article class="tl-item">
+              <p class="tl-role">The steakhouse tradition&nbsp;<span>Brooklyn</span></p>
+              <h3>Mike &amp; Tony&rsquo;s&nbsp;Steakhouse</h3>
+              <p>Joining the Brooklyn dining scene just as it began to boom across the&nbsp;borough.</p>
+            </article>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-jean-georges.svg" data-placeholder="career-jean-georges" width="1200" height="800" alt="The Jean-Georges Years, New York &amp; Las Vegas" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">03</span>
-            <h2>The Jean-Georges&nbsp;Years</h2>
-            <p class="tl-place">New York &amp; Las&nbsp;Vegas</p>
-            <div class="tl-more" id="stop-jean-georges"><div><p>A formative period working within the culinary world of internationally acclaimed chef Jean-Georges Vongerichten, developing a deeper understanding of contemporary cuisine, innovation, and exceptional&nbsp;hospitality.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-jean-georges">Read the chapter<span class="sr-only">: The Jean-Georges Years</span></button>
+        </div>
+        <div class="era" id="las-vegas">
+          <header class="era-head">
+            <h2>Las Vegas</h2>
+            <p>From 2004</p>
+          </header>
+          <div class="timeline">
+            <article class="tl-item">
+              <p class="tl-role">Opening team, 2004&nbsp;<span>Bellagio</span></p>
+              <h3>Sensi</h3>
+              <p>A move across the country to help develop an exciting new concept in Bellagio&rsquo;s spa&nbsp;tower.</p>
+              <div class="tl-more" id="stop-5"><div><p>The invitation came from friend and former Lespinasse colleague Chef Martin Heierling. It proved fortuitous, paving the way to the position that would define more than half of his&nbsp;career.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-5">More<span class="sr-only"> about Sensi</span></button>
+            </article>
+            <article class="tl-item">
+              <p class="tl-role">Executive Chef&nbsp;<span>Bellagio</span></p>
+              <h3>Prime Steakhouse</h3>
+              <p>Culinary leadership within one of Las Vegas&rsquo;s most iconic dining destinations, combining the traditions of the American steakhouse with the sophistication of luxury&nbsp;hospitality.</p>
+              <div class="tl-more" id="stop-6"><div><p>Jean-Georges Vongerichten&rsquo;s acclaimed restaurant on the lake of the Bellagio fountains. In 2015 Moore was asked to return and oversee the flagship once&nbsp;again.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-6">More<span class="sr-only"> about Prime Steakhouse</span></button>
+            </article>
+            <article class="tl-item">
+              <p class="tl-role">Opened the restaurant <span>ARIA Resort &amp;&nbsp;Casino</span></p>
+              <h3>Jean Georges&nbsp;Steakhouse</h3>
+              <p>A continuation of the Jean-Georges culinary philosophy within a contemporary luxury steakhouse, emphasizing exceptional ingredients, refined technique, and memorable dining&nbsp;experiences.</p>
+              <div class="tl-more" id="stop-7"><div><p>His appointment at Prime led to opening this restaurant at the then brand-new&nbsp;resort.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-7">More<span class="sr-only"> about Jean Georges Steakhouse</span></button>
+            </article>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-prime-bellagio.svg" data-placeholder="career-prime-bellagio" width="1200" height="800" alt="Prime Steakhouse, Bellagio, Las Vegas" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">04</span>
-            <h2>Prime Steakhouse</h2>
-            <p class="tl-place">Bellagio, Las&nbsp;Vegas</p>
-            <div class="tl-more" id="stop-prime-bellagio"><div><p>Culinary leadership within one of Las Vegas&rsquo;s most iconic dining destinations, combining the traditions of the American steakhouse with the sophistication of luxury&nbsp;hospitality.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-prime-bellagio">Read the chapter<span class="sr-only">: Prime Steakhouse</span></button>
+        </div>
+        <div class="era" id="own">
+          <header class="era-head">
+            <h2>On His&nbsp;Own</h2>
+            <p>From 2021</p>
+          </header>
+          <div class="timeline">
+            <article class="tl-item">
+              <p class="tl-role">Founder <span>Las&nbsp;Vegas</span></p>
+              <h3>REMfood Hospitality&nbsp;Group</h3>
+              <p>An independent hospitality company established to explore culinary creativity, restaurant development, and the business of exceptional&nbsp;hospitality.</p>
+            </article>
+            <article class="tl-item">
+              <p class="tl-role">Founder <span>Las&nbsp;Vegas</span></p>
+              <h3>Rosa Ristorante</h3>
+              <p>An entrepreneurial chapter celebrating Italian-American cuisine, personal culinary influences, and the warmth of genuine neighborhood hospitality.</p>
+              <ul class="thumbs" aria-label="Dishes from Rosa Ristorante"><li><img src="../assets/img/photos/rosa-tbone-640.jpg" srcset="../assets/img/photos/rosa-tbone-640.jpg 640w" sizes="(max-width: 760px) 30vw, 200px" width="640" height="640" loading="lazy" decoding="async" alt="Sliced T-bone steak with herb sauce on an oval platter"></li><li><img src="../assets/img/photos/rosa-pancakes-640.jpg" srcset="../assets/img/photos/rosa-pancakes-640.jpg 640w" sizes="(max-width: 760px) 30vw, 200px" width="640" height="640" loading="lazy" decoding="async" alt="A stack of pancakes with blueberry compote and a scoop of cream"></li><li><img src="../assets/img/photos/rosa-lobster-640.jpg" srcset="../assets/img/photos/rosa-lobster-640.jpg 640w" sizes="(max-width: 760px) 30vw, 200px" width="640" height="640" loading="lazy" decoding="async" alt="Lobster in red sauce over linguine with a grilled lemon"></li></ul>
+              <div class="tl-more" id="stop-9"><div><p>A place where his American-Italian roots could shine, with the food he enjoyed in his New Jersey childhood and a style of service he is passionate&nbsp;about.</p></div></div>
+              <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-9">More<span class="sr-only"> about Rosa Ristorante</span></button>
+            </article>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-jg-steakhouse-aria.svg" data-placeholder="career-jg-steakhouse-aria" width="1200" height="800" alt="Jean Georges Steakhouse, ARIA Resort &amp; Casino" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">05</span>
-            <h2>Jean Georges&nbsp;Steakhouse</h2>
-            <p class="tl-place">ARIA Resort &amp;&nbsp;Casino</p>
-            <div class="tl-more" id="stop-jg-steakhouse-aria"><div><p>A continuation of the Jean-Georges culinary philosophy within a contemporary luxury steakhouse, emphasizing exceptional ingredients, refined technique, and memorable dining&nbsp;experiences.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-jg-steakhouse-aria">Read the chapter<span class="sr-only">: Jean Georges Steakhouse</span></button>
+        </div>
+        <div class="era" id="today">
+          <header class="era-head">
+            <h2>Today</h2>
+            <p>The next&nbsp;chapter</p>
+          </header>
+          <div class="timeline">
+            <article class="tl-item">
+              <p class="tl-role">Culinary leadership <span>Las&nbsp;Vegas</span></p>
+              <h3>Red Rock Casino Resort &amp;&nbsp;Spa</h3>
+              <p>The next chapter in an evolving culinary career, bringing extensive restaurant experience, operational expertise, and a commitment to culinary excellence to one of Las Vegas&rsquo;s premier resort&nbsp;destinations.</p>
+            </article>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><div style="background:var(--ivory-deep);aspect-ratio:3/2;display:flex;align-items:center;justify-content:center"><img src="../assets/img/logos/remfood-logo-charcoal.svg" alt="REMfood Hospitality Group" width="260" height="61" style="width:55%"></div></div>
-          <div class="tl-text">
-            <span class="tl-num">06</span>
-            <h2>REMfood Hospitality&nbsp;Group</h2>
-            <p class="tl-place">Las Vegas</p>
-            <div class="tl-more" id="stop-remfood-hg"><div><p>An independent hospitality company established to explore culinary creativity, restaurant development, and the business of exceptional&nbsp;hospitality.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-remfood-hg">Read the chapter<span class="sr-only">: REMfood Hospitality Group</span></button>
-          </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-rosa-ristorante.svg" data-placeholder="career-rosa-ristorante" width="1200" height="800" alt="Rosa Ristorante, Las Vegas" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">07</span>
-            <h2>Rosa Ristorante</h2>
-            <p class="tl-place">Las Vegas</p>
-            <div class="tl-more" id="stop-rosa-ristorante"><div><p>An entrepreneurial chapter celebrating Italian-American cuisine, personal culinary influences, and the warmth of genuine neighborhood hospitality.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-rosa-ristorante">Read the chapter<span class="sr-only">: Rosa Ristorante</span></button>
-          </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-media"><img class="ph bw" src="../assets/img/placeholders/career-red-rock.svg" data-placeholder="career-red-rock" width="1200" height="800" alt="Red Rock Casino Resort &amp; Spa, Las Vegas" loading="lazy"></div>
-          <div class="tl-text">
-            <span class="tl-num">08</span>
-            <h2>Red Rock Casino Resort &amp;&nbsp;Spa</h2>
-            <p class="tl-place">Las Vegas</p>
-            <div class="tl-more" id="stop-red-rock"><div><p>The next chapter in an evolving culinary career, bringing extensive restaurant experience, operational expertise, and a commitment to culinary excellence to one of Las Vegas&rsquo;s premier resort&nbsp;destinations.</p></div></div>
-            <button type="button" class="tl-toggle" aria-expanded="false" aria-controls="stop-red-rock">Read the chapter<span class="sr-only">: Red Rock Casino Resort &amp; Spa</span></button>
-          </div>
-        </article>
         </div>
       </div>
     </section>
 
-    <section class="section dark center">
+    <section class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">Shaped By</p>
+        <h2>Mentors and&nbsp;partners.</h2>
+        <ul class="mentors">
+          <li><h3>Gray Kunz</h3><p>The chef who set the standard at&nbsp;Lespinasse.</p></li>
+          <li><h3>Jean-Georges Vongerichten</h3><p>Over fifteen years, and a philosophy that embraced both innovation and&nbsp;simplicity.</p></li>
+          <li><h3>Martin Heierling</h3><p>Lespinasse colleague and friend, whose invitation brought him to Las&nbsp;Vegas.</p></li>
+          <li><h3>Greg Brainin &amp; Dan&nbsp;DelVecchio</h3><p>The Jean-Georges culinary leaders he calls an amazing&nbsp;partnership.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Strengths</p>
+        <h2>What he&nbsp;brings.</h2>
+        <ul class="skills">
+          <li>Concept Development</li>
+          <li>Menu Development</li>
+          <li>Culinary Operations</li>
+          <li>Restaurant Openings</li>
+          <li>Leadership &amp; Team Development</li>
+          <li>Luxury Hospitality</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section dark center has-bg closing">
+      <img class="bg" src="../assets/img/photos/kitchen-dough-1920.jpg" srcset="../assets/img/photos/kitchen-dough-960.jpg 960w, ../assets/img/photos/kitchen-dough-1920.jpg 1920w" sizes="(max-width: 760px) 200vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="">
       <div class="wrap narrow">
         <h2>The Journey&nbsp;Continues</h2>
         <hr class="rule">
-        <p class="lede" style="color:var(--taupe)">A career dedicated to learning, creating, mentoring, and continually pursuing excellence in the culinary&nbsp;arts.</p>
-        <div class="btn-row" style="margin-top:32px"><a class="btn" href="../portfolio/">Explore the&nbsp;Portfolio</a></div>
+        <p class="lede">A career dedicated to learning, creating, mentoring, and continually pursuing excellence in the culinary&nbsp;arts.</p>
+        <div class="btn-row"><a class="btn" href="../consulting/">Work With Chef&nbsp;Moore</a></div>
       </div>
     </section>
 
@@ -162,7 +222,6 @@
           <ul>
             <li><a href="../about/">About</a></li>
             <li><a href="../career/">Career</a></li>
-            <li><a href="../portfolio/">Portfolio</a></li>
             <li><a href="../press/">Press</a></li>
             <li><a href="../consulting/">Consulting</a></li>
           </ul>
@@ -180,6 +239,6 @@
       <p class="footer-base">&copy; <span id="year">2026</span> REMfood Hospitality Group LLC. All rights&nbsp;reserved.</p>
     </div>
   </footer>
-  <script src="../assets/js/site.js?v=4" defer></script>
+  <script src="../assets/js/site.js?v=7" defer></script>
 </body>
 </html>

@@ -240,6 +240,7 @@ figure { margin: 0; }
 /* ---------- Press ---------- */
 .press-list { list-style: none; margin: 0; padding: 0; }
 .press-item { display: grid; grid-template-columns: 200px 1fr auto; gap: 32px; align-items: baseline; padding: 40px 0; border-bottom: 1px solid var(--rule); }
+.press-item:first-child { padding-top: 0; }
 .press-outlet { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); }
 .section .press-item h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 10px; }
 .press-item p { margin: 0; color: #4a4a4a; }
@@ -344,12 +345,14 @@ p, li, dd { text-wrap: pretty; }
 .band.framed { background: none; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(56px, 8vw, 96px); }
 .band.framed img { aspect-ratio: 16 / 9; max-height: none; }
 .band img[src*="kitchen-tickets"] { object-position: 50% 20%; }
-.band img[src*="rosa-brunch"] { aspect-ratio: 16 / 9; max-height: none; object-position: 50% 70%; }
 .has-bg > .bg[src*="kitchen-grill"] { object-position: 36% 68%; }
-.has-bg > .bg[src*="kitchen-dough"] { object-position: 55% 45%; }
+.has-bg > .bg[src*="kitchen-oven"] { object-position: 80% 18%; }
+.section.closing.has-bg { padding: clamp(104px, 14vw, 200px) 0; }
+.closing.has-bg::before { background: rgba(14, 12, 11, .68); }
+.plates li.fade { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.plates li.fade.shown { opacity: 1; transform: none; }
 @media (max-width: 760px) {
   .band img { aspect-ratio: 16 / 9; }
-  .band img[src*="rosa-brunch"] { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 360px) { .section.closing .narrow h2 { font-size: 27px; } }
 @media print {

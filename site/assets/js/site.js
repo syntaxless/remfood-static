@@ -28,6 +28,21 @@
     targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
 
+  // "On the plate": photos fade in one after another as they scroll into view
+  var plates = $$('.plates li');
+  if (!reduce && plates.length && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+        var li = e.target, img = $('img', li);
+        seen.unobserve(li);
+        var show = function () { setTimeout(function () { li.classList.add('shown'); }, i * 220); };
+        // Wait for the picture itself, so an empty box never does the fading
+        if (img && img.decode) { img.loading = 'eager'; img.decode().then(show, show); } else { show(); }
+      });
+    }, { threshold: 0.25 });
+    plates.forEach(function (li) { li.classList.add('fade'); seen.observe(li); });
+  }
+
   // Career timeline: draw each line with scrolling, expand details
   var lines = $$('.timeline');
   if (lines.length) {

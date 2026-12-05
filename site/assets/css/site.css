@@ -364,3 +364,7 @@ p, li, dd { text-wrap: pretty; }
 }
 
 .contact-block .btn { padding-left: 84px; padding-right: 84px; }
+@media (max-width: 760px) {
+  .client-logos { flex-direction: column; gap: 40px; }
+  .client-logos img { max-width: 100%; object-fit: contain; }
+}

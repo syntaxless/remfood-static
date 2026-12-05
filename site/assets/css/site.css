@@ -310,8 +310,9 @@ p, li, dd { text-wrap: pretty; }
 }
 
 /* ---------- Photography: atmosphere, never placeholders ---------- */
-.band { height: clamp(260px, 46vw, 640px); overflow: hidden; background: #0b0b0b; }
-.band img { width: 100%; height: 100%; object-fit: cover; }
+/* Shapes follow each photo's own proportions so subjects are not cropped away */
+.band { overflow: hidden; background: #0b0b0b; }
+.band img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: 92vh; object-fit: cover; }
 .has-bg { position: relative; isolation: isolate; overflow: hidden; }
 .has-bg > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .has-bg::before { content: ""; position: absolute; inset: 0; background: rgba(14, 12, 11, .8); z-index: -1; }
@@ -321,16 +322,25 @@ p, li, dd { text-wrap: pretty; }
 .has-bg .eyebrow, .has-bg .r-role, .has-bg .r-place { color: #c8bfb0; }
 .has-bg .lede, .dark .lede { color: #d8d0c2; }
 .plates { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.plates img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.plates li:nth-child(2) img, .plates li:nth-child(3) img { object-position: 50% 85%; }
+.plates img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
 @media (max-width: 900px) { .plates { grid-template-columns: 1fr 1fr; gap: 10px; } }
 .thumbs { list-style: none; margin: 4px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 620px; }
-.thumbs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #0b0b0b; }
-.mosaic img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-@media (max-width: 760px) { .mosaic { grid-template-columns: 1fr 1fr; } .mosaic img { aspect-ratio: 1; } }
-.band.low img { object-position: 50% 68%; }
-.band.top img { object-position: 50% 15%; }
+.thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #0b0b0b; }
+.mosaic img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 560px) { .mosaic { grid-template-columns: 1fr; } }
+/* Focal point of each cropped photo */
+.band img[src*="kitchen-plating"] { object-position: 50% 65%; }
+.band img[src*="kitchen-pans"] { object-position: 50% 80%; }
+.band img[src*="kitchen-cheese"] { object-position: 50% 70%; }
+.band img[src*="kitchen-tickets"] { object-position: 50% 20%; }
+.band img[src*="rosa-brunch"] { aspect-ratio: 16 / 9; max-height: none; object-position: 50% 70%; }
+.has-bg > .bg[src*="kitchen-grill"] { object-position: 36% 68%; }
+.has-bg > .bg[src*="kitchen-dough"] { object-position: 55% 45%; }
+@media (max-width: 760px) {
+  .band img { aspect-ratio: 16 / 9; }
+  .band img[src*="rosa-brunch"] { aspect-ratio: 3 / 2; }
+}
 @media (max-width: 360px) { .section.closing .narrow h2 { font-size: 27px; } }
 @media print {
   .band, .mosaic, .thumbs, .menu, .has-bg > .bg { display: none !important; }

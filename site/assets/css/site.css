@@ -259,10 +259,10 @@ figure { margin: 0; }
 .client-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px 72px; margin-top: 28px; }
 .client-logos img { height: 64px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .2s, opacity .2s; }
 .client-logos img:hover { filter: none; opacity: 1; }
-/* Typeset until a Blau + Associates logo file is supplied */
-.client-name { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 64px; color: var(--charcoal); opacity: .75; white-space: nowrap; }
+/* The Blau logo is supplied in white, so it is darkened to sit with the others */
+.client-logos img.logo-reversed { height: 56px; filter: brightness(0); opacity: .56; }
+.client-logos img.logo-reversed:hover { filter: brightness(0); opacity: .9; }
 .contact-block { margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(245,242,235,.15); }
-.contact-email { font-family: var(--serif); font-size: 22px; margin: 18px 0 0; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--charcoal); color: var(--ivory); padding: 72px 0 40px; font-size: 15px; }

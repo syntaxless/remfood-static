@@ -1,0 +1,71 @@
+name: Deploy to dev.remfood.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy-dev.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check deploy secrets
+        id: secrets
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          KEY: ${{ secrets.DREAMHOST_SSH_KEY }}
+          DEST: ${{ secrets.DREAMHOST_PATH }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$KEY" ] || [ -z "$DEST" ]; then
+            echo "::warning::Deploy secrets are not set yet, skipping deploy. See DEPLOY.md."
+            echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$DEST" in
+            */dev.remfood.com|*/dev.remfood.com/) ;;
+            *) echo "::error::DREAMHOST_PATH must end in /dev.remfood.com/ (safety check, rsync deletes stale files)"; exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare dev build (keep search engines off the dev site)
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          rm -rf build && cp -R site build
+          printf 'User-agent: *\nDisallow: /\n' > build/robots.txt
+          printf '\n# Dev only: do not index\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> build/.htaccess
+
+      - name: Set up SSH
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          KEY: ${{ secrets.DREAMHOST_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync site to Dreamhost
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          DEST: ${{ secrets.DREAMHOST_PATH }}
+        run: |
+          # Trailing slash copies the folder contents, dot-files (.htaccess) included.
+          # --delete removes files no longer in the repo, but protects Dreamhost/Let's Encrypt folders.
+          rsync -rlvz --delete --checksum \
+            --filter='P .well-known/' --filter='P .dh-diag' --filter='P /favicon.ico' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            build/ "$USER@$HOST:${DEST%/}/"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

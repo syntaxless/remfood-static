@@ -1,0 +1,26 @@
+# Dreamhost / Apache settings for remfood.com
+Options -Indexes
+DirectorySlash On
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force HTTPS (turn on after the free Let's Encrypt certificate is active in the Dreamhost panel)
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Pretty URLs: /about/index.html -> /about/ and /index.html -> /
+  # (matches the original browser request only, so DirectoryIndex serving index.html internally never loops)
+  RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L,NE]
+  # Old WordPress addresses go to the home page
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|sample-page|feed)(/.*)?$ / [L,R=301]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+</IfModule>

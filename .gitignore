@@ -1,0 +1,6 @@
+# macOS / exFAT metadata
+._*
+.DS_Store
+# Kept locally only: original WordPress mirror and review screenshots
+original-wordpress-archive/
+preview-*.png

@@ -326,13 +326,23 @@ p, li, dd { text-wrap: pretty; }
 @media (max-width: 900px) { .plates { grid-template-columns: 1fr 1fr; gap: 10px; } }
 .thumbs { list-style: none; margin: 4px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 620px; }
 .thumbs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #0b0b0b; }
+.mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #0b0b0b; }
 .mosaic img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 900px) { .mosaic { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .mosaic { grid-template-columns: 1fr; } }
+/* Career list over the plating photo */
+.kitchens.has-bg > .bg { object-position: 50% 60%; }
+.kitchens.has-bg::before { background: linear-gradient(180deg, rgba(14,12,11,.45), rgba(14,12,11,.7) 42%, rgba(14,12,11,.74)); }
+@media (max-width: 760px) {
+  /* A tall phone section would zoom far into a wide photo, so it sits at the top and fades out */
+  .kitchens.has-bg > .bg { height: 480px; object-position: 50% 50%; }
+  .kitchens.has-bg::before { background: linear-gradient(180deg, rgba(14,12,11,.4), rgba(14,12,11,.66) 300px, var(--charcoal) 480px); }
+}
 /* Focal point of each cropped photo */
-.band img[src*="kitchen-plating"] { object-position: 50% 65%; }
 .band img[src*="kitchen-pans"] { object-position: 50% 80%; }
-.band img[src*="kitchen-cheese"] { object-position: 50% 70%; }
+/* A photo held to the text column, shown whole */
+.band.framed { background: none; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(56px, 8vw, 96px); }
+.band.framed img { aspect-ratio: 16 / 9; max-height: none; }
 .band img[src*="kitchen-tickets"] { object-position: 50% 20%; }
 .band img[src*="rosa-brunch"] { aspect-ratio: 16 / 9; max-height: none; object-position: 50% 70%; }
 .has-bg > .bg[src*="kitchen-grill"] { object-position: 36% 68%; }

@@ -367,4 +367,6 @@ p, li, dd { text-wrap: pretty; }
 @media (max-width: 760px) {
   .client-logos { flex-direction: column; gap: 40px; }
   .client-logos img { max-width: 100%; object-fit: contain; }
+  /* Brezza is a very wide wordmark: size it by width so it does not dominate */
+  .client-logos img[src$="brezza.svg"] { width: 190px; height: auto; }
 }

@@ -34,5 +34,14 @@ Then run the workflow once from the Actions tab.
 
 Secrets are never shown in logs and are not visible to people viewing the public repo. Never commit the key file.
 
-## Going live on remfood.com later
-Copy the workflow to `deploy-prod.yml`, point it at the remfood.com folder, drop the "keep search engines off" step, and trigger it only manually or on a tagged release.
+## Going live on remfood.com
+
+`.github/workflows/deploy-prod.yml` publishes `site/` to the live site with the same secrets and SSH key. The `remfood.com` domain must belong to the same Dreamhost user as `dev.remfood.com`.
+
+To publish what is on `main`:
+```bash
+git push origin main:production
+```
+You can also run it by hand: GitHub → Actions → "Deploy to remfood.com" → Run workflow.
+
+The live deploy never deletes files on the server. If a page is removed from the repo, remove it from the server by hand.

@@ -1,0 +1,50 @@
+name: Deploy to remfood.com
+
+# Production is deliberate: it runs only when the `production` branch is pushed
+# (git push origin main:production) or when started by hand.
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Reuses the same secrets (and SSH key) as the dev deploy.
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          KEY: ${{ secrets.DREAMHOST_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync site to remfood.com
+        env:
+          HOST: ${{ secrets.DREAMHOST_HOST }}
+          USER: ${{ secrets.DREAMHOST_USER }}
+          DEV_PATH: ${{ secrets.DREAMHOST_PATH }}
+        run: |
+          # The live folder sits next to the dev folder, under the same user.
+          DEV_PATH="${DEV_PATH%/}"
+          case "$DEV_PATH" in
+            */dev.remfood.com) DEST="${DEV_PATH%/dev.remfood.com}/remfood.com" ;;
+            *) echo "::error::DREAMHOST_PATH must end in /dev.remfood.com/"; exit 1 ;;
+          esac
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes"
+          $SSH "$USER@$HOST" "test -d '$DEST'" || { echo "::error::The remfood.com folder was not found for this user"; exit 1; }
+          # No --delete: nothing already on the live server is ever removed.
+          rsync -rlvz --checksum -e "$SSH" site/ "$USER@$HOST:$DEST/"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

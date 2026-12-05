@@ -1,6 +1,6 @@
 # REMfood.com: Chef Robert Moore
 
-A static, type-led résumé site (plain HTML/CSS/JS, no forms or server code). Pushes to `main` deploy it to dev.remfood.com (see `DEPLOY.md`).
+A static, type-led résumé site (plain HTML/CSS/JS, no forms or server code). Pushes to `main` deploy it to dev.remfood.com; pushes to `production` deploy it to remfood.com (see `DEPLOY.md`).
 
 ## Pages
 Home `/` · About `/about/` · Career `/career/` · Press `/press/` · Consulting `/consulting/` · plus `404.html`.
